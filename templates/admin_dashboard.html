@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Blue Store</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}" />
+</head>
+<body>
+
+  <div class="admin-shell">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="admin-brand">
+        <span class="logo-mark">B</span>
+        <span>Admin Panel</span>
+      </div>
+      <div class="admin-nav-item active" data-nav="products">📦 Products &amp; Inventory</div>
+      <div class="admin-nav-item" data-nav="orders">🧾 Orders</div>
+      <a href="{{ url_for('admin.logout') }}" class="admin-nav-item admin-logout">🚪 Log Out</a>
+    </aside>
+
+    <!-- Main -->
+    <main class="admin-main">
+      <div class="admin-header">
+        <h1>Admin Dashboard</h1>
+        <a href="{{ url_for('store.index') }}" target="_blank" class="btn btn-outline btn-sm">View Store ↗</a>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="label">Total Orders</div>
+          <div class="value" id="statOrders">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Total Revenue</div>
+          <div class="value" id="statRevenue">0 Toman</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Total Products</div>
+          <div class="value" id="statProducts">0</div>
+        </div>
+        <div class="stat-card warn">
+          <div class="label">Low Stock (≤5)</div>
+          <div class="value" id="statLowStock">0</div>
+        </div>
+      </div>
+
+      <!-- Products Panel -->
+      <section class="admin-panel" data-panel="products">
+        <div class="admin-panel-header">
+          <h2>Manage Products &amp; Inventory</h2>
+          <button class="btn btn-primary btn-sm" id="addProductBtn">+ Add Product</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Product Name</th><th>Category</th><th>Price (Toman)</th><th>Stock</th><th>Rating</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="productsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Orders Panel -->
+      <section class="admin-panel" data-panel="orders">
+        <div class="admin-panel-header">
+          <h2>Placed Orders</h2>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="admin-table">
+            <thead>
+              <tr><th>#</th><th>Customer</th><th>Items</th><th>Total</th><th>Date</th></tr>
+            </thead>
+            <tbody id="ordersTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Product Modal -->
+  <div class="modal-overlay" id="productModal">
+    <div class="modal-box">
+      <button class="modal-close" id="closeProductModal">✕</button>
+      <h2 id="productModalTitle">Add New Product</h2>
+      <p class="modal-sub">Enter the product details</p>
+
+      <form id="productForm">
+        <input type="hidden" id="productId" />
+        <div class="form-group">
+          <label>Product Name</label>
+          <input type="text" id="pName" required />
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <input type="text" id="pDescription" />
+        </div>
+        <div class="form-row">
+          <div class="form-group" style="flex:1;">
+            <label>Category</label>
+            <input type="text" id="pCategory" required />
+          </div>
+          <div class="form-group" style="flex:1;">
+            <label>Card Color</label>
+            <select id="pColor" class="filter-select">
+              <option value="blue">Blue</option>
+              <option value="white">White</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group" style="flex:1;">
+            <label>Price (Toman)</label>
+            <input type="number" id="pPrice" min="0" required />
+          </div>
+          <div class="form-group" style="flex:1;">
+            <label>Stock</label>
+            <input type="number" id="pStock" min="0" required />
+          </div>
+          <div class="form-group" style="flex:1;">
+            <label>Rating</label>
+            <input type="number" id="pRating" min="1" max="5" step="0.1" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Save Product</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+</body>
+</html>
